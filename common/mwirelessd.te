@@ -13,3 +13,8 @@ allow mwirelessd system_data_file:dir { add_name remove_name write };
 allow mwirelessd system_data_file:sock_file { create setattr unlink };
 allow mwirelessd wifi_efs_file:dir search;
 allow mwirelessd wifi_efs_file:file { getattr open read };
+allow mwirelessd rfkill_device:chr_file rw_file_perms;
+allow mwirelessd mwirelessd_data_file:dir create_dir_perms;
+allow mwirelessd mwirelessd_data_file:file create_file_perms;
+allow mwirelessd mwirelessd_data_file:sock_file create_file_perms;
+file_type_auto_trans(mwirelessd, system_data_file, mwirelessd_data_file)
